@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>手打ち蕎麦 山清水 | 群馬県</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a0808;
+      --sumi: #2a0e0e;
+      --warm-dark: #4a1a1a;
+      --bamboo: #8b3a3a;
+      --gold: #c0392b;
+      --pale-gold: #e05c4b;
+      --cream: #fff5f5;
+      --washi: #fce8e8;
+      --stone: #e0b8b8;
+      --mist: #fdf4f4;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background-color: var(--mist);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--washi); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+    /* ─── Nav ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(249, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184, 147, 58, 0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--sumi);
+      letter-spacing: 0.15em;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 0.85rem;
+      color: var(--warm-dark);
+      text-decoration: none;
+      letter-spacing: 0.12em;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.4s ease;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual {
+      position: relative;
+      background: var(--sumi);
+      overflow: hidden;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 40px,
+          rgba(255,255,255,0.4) 40px,
+          rgba(255,255,255,0.4) 41px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 40px,
+          rgba(255,255,255,0.4) 40px,
+          rgba(255,255,255,0.4) 41px
+        );
+    }
+
+    .hero-soba-illustration {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* SVG Bowl Illustration */
+    .bowl-svg {
+      width: 380px;
+      height: 380px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-18px); }
+    }
+
+    .hero-accent-line {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 5rem 5rem 5rem;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: 0.3em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--sumi);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .hero-title-sub {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1.2rem, 2vw, 1.8rem);
+      font-weight: 400;
+      color: var(--bamboo);
+      letter-spacing: 0.2em;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.7s forwards;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      line-height: 2.0;
+      color: var(--warm-dark);
+      max-width: 340px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.1s forwards;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      color: var(--sumi);
+      text-decoration: none;
+      padding: 1rem 2rem;
+      border: 1px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.3s forwards;
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+      z-index: -1;
+    }
+
+    .hero-cta:hover { color: var(--cream); }
+    .hero-cta:hover::before { transform: translateX(0); }
+
+    .hero-cta-arrow {
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      position: relative;
+    }
+
+    .hero-cta-arrow::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: -3px;
+      width: 6px;
+      height: 6px;
+      border-right: 1px solid currentColor;
+      border-top: 1px solid currentColor;
+      transform: rotate(45deg);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Section Common ─── */
+    section {
+      padding: 8rem 0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: var(--sumi);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-divider {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    /* ─── Concept ─── */
+    .concept {
+      background: var(--sumi);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .concept-bg-kanji {
+      position: absolute;
+      right: -0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Shippori Mincho', serif;
+      font-size: 28rem;
+      color: rgba(255,255,255,0.025);
+      letter-spacing: -0.1em;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .concept-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .concept-text .section-title {
+      color: var(--cream);
+    }
+
+    .concept-body {
+      font-size: 0.95rem;
+      line-height: 2.2;
+      color: var(--stone);
+    }
+
+    .concept-body p + p {
+      margin-top: 1.5em;
+    }
+
+    .concept-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .concept-feature {
+      padding: 2rem;
+      border: 1px solid rgba(184, 147, 58, 0.25);
+      position: relative;
+      transition: border-color 0.3s;
+    }
+
+    .concept-feature:hover {
+      border-color: rgba(184, 147, 58, 0.6);
+    }
+
+    .concept-feature::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--gold);
+      transition: height 0.4s ease;
+    }
+
+    .concept-feature:hover::before {
+      height: 100%;
+    }
+
+    .feature-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      opacity: 0.5;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1rem;
+      color: var(--cream);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-desc {
+      font-size: 0.8rem;
+      color: var(--stone);
+      line-height: 1.8;
+    }
+
+    /* ─── Menu ─── */
+    .menu {
+      background: var(--mist);
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .menu-header .section-divider {
+      margin: 0 auto 2rem;
+    }
+
+    .menu-categories {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .menu-tab {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--stone);
+      background: transparent;
+      color: var(--warm-dark);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .menu-tab.active, .menu-tab:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--cream);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--stone);
+    }
+
+    .menu-item {
+      background: var(--mist);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .menu-item:hover {
+      background: var(--washi);
+    }
+
+    .menu-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.5s ease;
+    }
+
+    .menu-item:hover::after {
+      width: 100%;
+    }
+
+    .menu-item-name {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sumi);
+      letter-spacing: 0.1em;
+    }
+
+    .menu-item-ruby {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      font-style: italic;
+      color: var(--bamboo);
+      letter-spacing: 0.2em;
+    }
+
+    .menu-item-desc {
+      font-size: 0.8rem;
+      color: var(--warm-dark);
+      line-height: 1.9;
+    }
+
+    .menu-item-price {
+      margin-top: auto;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .menu-item-price span {
+      font-size: 0.7rem;
+      color: var(--bamboo);
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── Story ─── */
+    .story {
+      background: var(--washi);
+      position: relative;
+    }
+
+    .story-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .story-image-frame {
+      position: relative;
+    }
+
+    .story-image-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(145deg, var(--sumi) 0%, var(--warm-dark) 60%, var(--bamboo) 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-image-placeholder svg {
+      width: 60%;
+      opacity: 0.2;
+    }
+
+    .story-image-frame::before {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      right: -1.5rem;
+      bottom: -1.5rem;
+      border: 1px solid var(--gold);
+      z-index: -1;
+    }
+
+    .story-text .section-label,
+    .story-text .section-title,
+    .story-text .section-divider {
+      text-align: left;
+    }
+
+    .story-body {
+      font-size: 0.95rem;
+      line-height: 2.2;
+      color: var(--warm-dark);
+    }
+
+    .story-body p + p {
+      margin-top: 1.5em;
+    }
+
+    .story-signature {
+      margin-top: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .signature-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+    }
+
+    .signature-text {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 0.9rem;
+      color: var(--bamboo);
+      letter-spacing: 0.15em;
+    }
+
+    /* ─── Access ─── */
+    .access {
+      background: var(--sumi);
+      color: var(--cream);
+    }
+
+    .access-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .access-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 2.2rem;
+      color: var(--cream);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .access-info-list {
+      list-style: none;
+      margin-top: 2.5rem;
+    }
+
+    .access-info-list li {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 1rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.9rem;
+    }
+
+    .access-label {
+      font-family: 'Shippori Mincho', serif;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      font-size: 0.8rem;
+    }
+
+    .access-value {
+      color: var(--stone);
+      line-height: 1.8;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #1a1208 0%, #2c2416 50%, #3d2e1a 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(184, 147, 58, 0.2);
+    }
+
+    .map-placeholder-inner {
+      text-align: center;
+    }
+
+    .map-pin {
+      width: 48px;
+      height: 48px;
+      background: var(--gold);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      margin: 0 auto 1rem;
+      position: relative;
+    }
+
+    .map-pin::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      background: var(--sumi);
+      border-radius: 50%;
+    }
+
+    .map-text {
+      color: var(--stone);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--ink);
+      padding: 4rem 0 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.2em;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo span {
+      color: var(--gold);
+    }
+
+    .footer-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--bamboo);
+      font-size: 0.9rem;
+      letter-spacing: 0.3em;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+      margin-bottom: 3rem;
+    }
+
+    .footer-links a {
+      color: var(--stone);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 2rem;
+      color: rgba(200,191,173,0.4);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── Scroll Reveal ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a class="nav-logo" href="#">手打ち蕎麦 <span>山清水</span></a>
+    <ul class="nav-links">
+      <li><a href="#concept">こだわり</a></li>
+      <li><a href="#menu">お品書き</a></li>
+      <li><a href="#story">店主より</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-visual">
+      <div class="hero-bg-pattern"></div>
+      <div class="hero-soba-illustration">
+        <!-- Soba bowl SVG illustration -->
+        <svg class="bowl-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bowl shadow -->
+          <ellipse cx="200" cy="360" rx="120" ry="15" fill="rgba(0,0,0,0.3)"/>
+          <!-- Bowl body -->
+          <path d="M80 210 Q80 320 200 335 Q320 320 320 210 Z" fill="#1a1208"/>
+          <path d="M80 210 Q80 320 200 335 Q320 320 320 210 Z" fill="url(#bowlGrad)"/>
+          <!-- Bowl rim -->
+          <ellipse cx="200" cy="210" rx="120" ry="22" fill="#2c2416"/>
+          <ellipse cx="200" cy="208" rx="118" ry="20" fill="#1a1208"/>
+          <!-- Broth surface -->
+          <ellipse cx="200" cy="208" rx="110" ry="17" fill="#4a3520"/>
+          <!-- Noodles -->
+          <g opacity="0.9">
+            <path d="M130 200 Q145 185 155 200 Q165 215 175 200 Q185 185 195 200" stroke="#e8a0a0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M140 208 Q155 193 165 208 Q175 223 185 208 Q195 193 205 208" stroke="#d08080" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M150 215 Q165 200 175 215 Q185 230 195 215 Q205 200 215 215 Q225 230 235 215" stroke="#e8a0a0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M155 204 Q170 189 180 204 Q190 219 200 204 Q210 189 220 204 Q230 219 240 204" stroke="#c0392b" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M160 212 Q175 197 185 212 Q195 227 205 212 Q215 197 225 212 Q235 227 245 212" stroke="#e8a0a0" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- Toppings - spring onion -->
+          <rect x="178" y="182" width="3" height="20" rx="1.5" fill="#5a8a4a" opacity="0.9"/>
+          <rect x="190" y="178" width="3" height="24" rx="1.5" fill="#6a9a5a" opacity="0.9"/>
+          <rect x="202" y="180" width="3" height="22" rx="1.5" fill="#5a8a4a" opacity="0.9"/>
+          <!-- Topping - nori -->
+          <rect x="215" y="183" width="24" height="14" rx="2" fill="#1a2a18" opacity="0.95"/>
+          <rect x="216" y="184" width="22" height="12" rx="1.5" fill="#243028" opacity="0.8"/>
+          <!-- Steam lines -->
+          <path d="M180 165 Q183 155 179 145 Q175 135 178 125" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M200 160 Q204 148 200 138 Q196 128 200 118" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M220 163 Q224 152 220 142 Q216 132 220 122" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Decorative red line on bowl -->
+          <path d="M85 218 Q200 235 315 218" stroke="#c0392b" stroke-width="1" fill="none" opacity="0.4"/>
+          <defs>
+            <linearGradient id="bowlGrad" x1="80" y1="210" x2="320" y2="335" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3d2e1a" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#1a1208" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="hero-accent-line"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Gunma · Handmade Soba</div>
+      <h1 class="hero-title">山清水</h1>
+      <p class="hero-title-sub">手打ち蕎麦</p>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">
+        群馬の清らかな湧き水と、<br>
+        上州の風薫る土地で育てた玄そば。<br>
+        一椀に、山の記憶を閉じ込めた蕎麦を<br>
+        どうぞ召し上がりください。
+      </p>
+      <a href="#menu" class="hero-cta">
+        お品書きを見る
+        <span class="hero-cta-arrow"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Concept -->
+  <section class="concept" id="concept">
+    <div class="container">
+      <div class="concept-bg-kanji">蕎麦</div>
+      <div class="concept-inner">
+        <div class="concept-text reveal">
+          <div class="section-label">Our Philosophy</div>
+          <h2 class="section-title">素材への<br>一途なこだわり</h2>
+          <div class="section-divider"></div>
+          <div class="concept-body">
+            <p>
+              山清水では、群馬県内の契約農家が丹精込めて育てた玄そばのみを使用しています。
+              収穫したてのそばの実は、毎朝店内の石臼でゆっくりと挽き、豊かな風味と香りを最大限に引き出します。
+            </p>
+            <p>
+              打ち水は、赤城山麓に湧く天然水を使用。
+              そばとの相性を追求した割合で合わせることで、
+              のどごしのよい、艶やかな麺に仕上げています。
+            </p>
+          </div>
+        </div>
+        <div class="concept-features reveal reveal-delay-2">
+          <div class="concept-feature">
+            <div class="feature-num">01</div>
+            <div class="feature-title">契約農家の玄そば</div>
+            <div class="feature-desc">群馬県産の玄そばを農家直送。収穫シーズンに合わせた新そばもお楽しみいただけます。</div>
+          </div>
+          <div class="concept-feature">
+            <div class="feature-num">02</div>
+            <div class="feature-title">毎朝の石臼挽き</div>
+            <div class="feature-desc">低速回転の石臼でゆっくりと挽くことで、熱を生じさせず、そばの風味を保ちます。</div>
+          </div>
+          <div class="concept-feature">
+            <div class="feature-num">03</div>
+            <div class="feature-title">赤城山麓の湧き水</div>
+            <div class="feature-desc">ミネラル豊富な天然水がそばの旨みを引き立て、繊細なコシを生み出します。</div>
+          </div>
+          <div class="concept-feature">
+            <div class="feature-num">04</div>
+            <div class="feature-title">本日の手打ち限定</div>
+            <div class="feature-desc">品質を守るため、毎日打つ分だけを提供。売り切れ次第終了となります。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="menu-header reveal">
+        <div class="section-label">Our Menu</div>
+        <h2 class="section-title">お品書き</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-item reveal reveal-delay-1">
+          <div class="menu-item-name">もりそば</div>
+          <div class="menu-item-ruby">Mori Soba</div>
+          <div class="menu-item-desc">十割または二八から選べる、山清水の定番。そばの香りをストレートにお楽しみください。</div>
+          <div class="menu-item-price">¥1,100 <span>（税込）</span></div>
+        </div>
+        <div class="menu-item reveal reveal-delay-2">
+          <div class="menu-item-name">かけそば</div>
+          <div class="menu-item-ruby">Kake Soba</div>
+          <div class="menu-item-desc">鰹節と昆布を合わせた出汁に、醤油の香り漂うあたたかい一杯。</div>
+          <div class="menu-item-price">¥1,200 <span>（税込）</span></div>
+        </div>
+        <div class="menu-item reveal reveal-delay-3">
+          <div class="menu-item-name">鴨南蛮そば</div>
+          <div class="menu-item-ruby">Kamo Nanban</div>
+          <div class="menu-item-desc">上州産鴨のロースと長ねぎを合わせた、コクある温かいそば。冬季限定の一品。</div>
+          <div class="menu-item-price">¥1,900 <span>（税込）</span></div>
+        </div>
+        <div class="menu-item reveal reveal-delay-1">
+          <div class="menu-item-name">天もりそば</div>
+          <div class="menu-item-ruby">Ten Mori Soba</div>
+          <div class="menu-item-desc">旬の野菜と海老の天ぷらを添えた、もりそばの上品な一皿。</div>
+          <div class="menu-item-price">¥1,800 <span>（税込）</span></div>
+        </div>
+        <div class="menu-item reveal reveal-delay-2">
+          <div class="menu-item-name">とろろそば</div>
+          <div class="menu-item-ruby">Tororo Soba</div>
+          <div class="menu-item-desc">群馬産の山芋を丁寧にすり下ろした、やわらかな口当たりのそば。</div>
+          <div class="menu-item-price">¥1,500 <span>（税込）</span></div>
+        </div>
+        <div class="menu-item reveal reveal-delay-3">
+          <div class="menu-item-name">そばセット</div>
+          <div class="menu-item-ruby">Soba Set</div>
+          <div class="menu-item-desc">もりそばに、季節の小鉢と炊きたてご飯、香の物がついたランチセット。</div>
+          <div class="menu-item-price">¥1,600 <span>（税込）</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="story" id="story">
+    <div class="container">
+      <div class="story-inner">
+        <div class="story-image-frame reveal">
+          <div class="story-image-placeholder">
+            <!-- Decorative rolling pin SVG -->
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="80" stroke="rgba(192,57,43,0.3)" stroke-width="1"/>
+              <circle cx="100" cy="100" r="50" stroke="rgba(192,57,43,0.2)" stroke-width="1"/>
+              <path d="M40 100 L160 100" stroke="rgba(192,57,43,0.4)" stroke-width="2"/>
+              <circle cx="40" cy="100" r="12" fill="rgba(192,57,43,0.15)" stroke="rgba(192,57,43,0.4)" stroke-width="1"/>
+              <circle cx="160" cy="100" r="12" fill="rgba(192,57,43,0.15)" stroke="rgba(192,57,43,0.4)" stroke-width="1"/>
+              <rect x="50" y="93" width="100" height="14" rx="7" fill="rgba(192,57,43,0.1)" stroke="rgba(192,57,43,0.3)" stroke-width="1"/>
+              <text x="100" y="145" text-anchor="middle" font-family="serif" font-size="14" fill="rgba(192,57,43,0.5)" letter-spacing="4">手打ち</text>
+            </svg>
+          </div>
+        </div>
+        <div class="story-text reveal reveal-delay-2">
+          <div class="section-label">From the Master</div>
+          <h2 class="section-title">店主より</h2>
+          <div class="section-divider"></div>
+          <div class="story-body">
+            <p>
+              この店を始めたのは、祖父の蕎麦畑を守りたいという想いからでした。
+              上州に生まれ育ち、毎年秋に広がる白い蕎麦の花を見ながら、
+              この土地の恵みを届けることが自分の使命だと感じるようになりました。
+            </p>
+            <p>
+              京都で修業を積んだのち、故郷・群馬に戻り「山清水」を開店。
+              以来、毎朝四時に起き、石臼を回す日々が続いています。
+              そばを打つ時間は、土地と対話する時間でもあります。
+            </p>
+            <p>
+              一杯のそばに、この山と水と風の記憶を込めて。
+              どうぞごゆっくりお召し上がりください。
+            </p>
+          </div>
+          <div class="story-signature">
+            <div class="signature-line"></div>
+            <div class="signature-text">店主　山田 清一</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Access -->
+  <section class="access" id="access">
+    <div class="container">
+      <div class="access-inner">
+        <div class="reveal">
+          <div class="section-label">Access & Hours</div>
+          <h2 class="access-title">アクセス・<br>営業案内</h2>
+          <div class="section-divider" style="background: rgba(192,57,43,0.5);"></div>
+          <ul class="access-info-list">
+            <li>
+              <span class="access-label">住所</span>
+              <span class="access-value">群馬県前橋市大渡町〇〇〇<br>赤城山麓ロード沿い</span>
+            </li>
+            <li>
+              <span class="access-label">電話</span>
+              <span class="access-value">027-XXX-XXXX</span>
+            </li>
+            <li>
+              <span class="access-label">営業時間</span>
+              <span class="access-value">
+                11:00〜22:00（L.O.21:30）<br>
+                通し営業
+              </span>
+            </li>
+            <li>
+              <span class="access-label">定休日</span>
+              <span class="access-value">火曜日・水曜日<br>※そばが売り切れ次第終了</span>
+            </li>
+            <li>
+              <span class="access-label">駐車場</span>
+              <span class="access-value">普通車15台分あり（無料）</span>
+            </li>
+            <li>
+              <span class="access-label">アクセス</span>
+              <span class="access-value">
+                前橋駅よりバスで約25分<br>
+                「赤城山麓」バス停下車徒歩5分
+              </span>
+            </li>
+          </ul>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="map-placeholder">
+            <div class="map-placeholder-inner">
+              <div class="map-pin"></div>
+              <div class="map-text">群馬県前橋市<br>手打ち蕎麦 山清水</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">手打ち蕎麦 <span>山清水</span></div>
+    <div class="footer-sub">Yamasimizu · Handmade Soba, Gunma</div>
+    <ul class="footer-links">
+      <li><a href="#concept">こだわり</a></li>
+      <li><a href="#menu">お品書き</a></li>
+      <li><a href="#story">店主より</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul>
+    <div class="footer-bottom">
+      © 2025 手打ち蕎麦 山清水. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
